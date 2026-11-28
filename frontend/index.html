@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamados de TI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Chamados de TI</h1>
+    <div id="sessao" hidden>
+        <span id="usuario-logado"></span>
+        <button id="botao-sair" class="secundario pequeno">Sair</button>
+    </div>
+</header>
+
+<nav id="menu" hidden>
+    <button data-secao="chamados" data-perfis="SOLICITANTE,TECNICO">Chamados</button>
+    <button data-secao="ordens" data-perfis="TECNICO">Ordens de serviço</button>
+    <button data-secao="solicitantes" data-perfis="TECNICO">Solicitantes</button>
+    <button data-secao="tecnicos" data-perfis="TECNICO">Técnicos</button>
+    <button data-secao="equipamentos" data-perfis="TECNICO">Equipamentos</button>
+    <button data-secao="pecas" data-perfis="TECNICO">Peças</button>
+    <button data-secao="meus-dados" data-perfis="SOLICITANTE">Meus dados</button>
+</nav>
+
+<div id="mensagem" hidden></div>
+
+<main>
+
+    <section id="login" class="secao ativa">
+        <h2>Login</h2>
+        <form id="form-login" class="cartao">
+            <label>Matrícula <input name="matricula" required></label>
+            <label>Senha <input name="senha" type="password" required></label>
+            <button type="submit">Entrar</button>
+        </form>
+    </section>
+
+    <section id="chamados" class="secao">
+        <h2>Chamados</h2>
+        <div class="grade">
+            <form id="form-incidente" class="cartao">
+                <h3>Abrir incidente</h3>
+                <label>Título <input name="titulo" required></label>
+                <label>Urgência <select name="urgencia" class="sel-urgencia"></select></label>
+                <label>Solicitante <select name="matriculaSolicitante" class="sel-solicitante" required></select></label>
+                <label>Equipamento <select name="patrimonioEquipamento" class="sel-equipamento" required></select></label>
+                <label>Sintoma crítico <input name="sintomaCritico" required></label>
+                <label class="check"><input name="sistemaParado" type="checkbox"> Sistema parado</label>
+                <button type="submit">Abrir</button>
+            </form>
+            <form id="form-requisicao" class="cartao">
+                <h3>Abrir requisição</h3>
+                <label>Título <input name="titulo" required></label>
+                <label>Urgência <select name="urgencia" class="sel-urgencia"></select></label>
+                <label>Solicitante <select name="matriculaSolicitante" class="sel-solicitante" required></select></label>
+                <label>Equipamento <select name="patrimonioEquipamento" class="sel-equipamento" required></select></label>
+                <label>Justificativa <input name="justificativa" required></label>
+                <button type="submit">Abrir</button>
+            </form>
+        </div>
+
+        <div class="barra">
+            <label>Status
+                <select id="filtro-status">
+                    <option value="">Todos</option>
+                    <option>ABERTO</option>
+                    <option>EM_ATENDIMENTO</option>
+                    <option>AGUARDANDO_PECA</option>
+                    <option>CONCLUIDO</option>
+                    <option>CANCELADO</option>
+                </select>
+            </label>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>#</th><th>Tipo</th><th>Título</th><th>Status</th><th>Urgência</th>
+                <th>Prazo</th><th>Solicitante</th><th>Técnico</th><th>Equip.</th><th>OS</th><th>Ações</th>
+            </tr>
+            </thead>
+            <tbody id="tabela-chamados"></tbody>
+        </table>
+    </section>
+
+    <section id="ordens" class="secao">
+        <h2>Ordens de serviço</h2>
+        <p class="dica">A OS é gerada pela tela de chamados. Só o técnico que executa a OS pode alterá-la.</p>
+        <div id="lista-ordens"></div>
+    </section>
+
+    <section id="solicitantes" class="secao">
+        <h2>Solicitantes</h2>
+        <form id="form-solicitante" class="cartao linha">
+            <label>Matrícula <input name="matricula" required></label>
+            <label>Nome <input name="nome" required></label>
+            <label>Senha <input name="senha" type="password" minlength="6" required></label>
+            <label>Setor <input name="setor" required></label>
+            <label>Ramal <input name="ramal"></label>
+            <button type="submit">Cadastrar</button>
+            <button type="button" class="secundario cancelar-edicao" hidden>Cancelar edição</button>
+        </form>
+        <table>
+            <thead><tr><th>Matrícula</th><th>Nome</th><th>Setor</th><th>Ramal</th><th></th></tr></thead>
+            <tbody id="tabela-solicitantes"></tbody>
+        </table>
+    </section>
+
+    <section id="tecnicos" class="secao">
+        <h2>Técnicos</h2>
+        <form id="form-tecnico" class="cartao linha">
+            <label>Matrícula <input name="matricula" required></label>
+            <label>Nome <input name="nome" required></label>
+            <label>Senha <input name="senha" type="password" minlength="6" required></label>
+            <label>Especialidade <input name="especialidade" required></label>
+            <button type="submit">Cadastrar</button>
+            <button type="button" class="secundario cancelar-edicao" hidden>Cancelar edição</button>
+        </form>
+        <table>
+            <thead><tr><th>Matrícula</th><th>Nome</th><th>Especialidade</th><th>Chamados ativos</th><th></th></tr></thead>
+            <tbody id="tabela-tecnicos"></tbody>
+        </table>
+    </section>
+
+    <section id="equipamentos" class="secao">
+        <h2>Equipamentos</h2>
+        <div class="grade">
+            <form id="form-computador" class="cartao">
+                <h3>Computador</h3>
+                <label>Patrimônio <input name="patrimonio" required></label>
+                <label>Modelo <input name="modelo" required></label>
+                <label>Setor <input name="setorLocalizacao" required></label>
+                <label>Processador <input name="processador" required></label>
+                <label>Memória RAM (GB) <input name="memoriaRamGb" type="number" min="1" required></label>
+                <label>Sistema operacional <input name="sistemaOperacional" required></label>
+                <label class="check"><input name="emGarantia" type="checkbox"> Em garantia</label>
+                <button type="submit">Cadastrar</button>
+                <button type="button" class="secundario cancelar-edicao" hidden>Cancelar edição</button>
+            </form>
+            <form id="form-impressora" class="cartao">
+                <h3>Impressora</h3>
+                <label>Patrimônio <input name="patrimonio" required></label>
+                <label>Modelo <input name="modelo" required></label>
+                <label>Setor <input name="setorLocalizacao" required></label>
+                <label>Tipo de toner <input name="tipoToner" required></label>
+                <label class="check"><input name="conexaoRede" type="checkbox"> Conexão em rede</label>
+                <label class="check"><input name="emGarantia" type="checkbox"> Em garantia</label>
+                <button type="submit">Cadastrar</button>
+                <button type="button" class="secundario cancelar-edicao" hidden>Cancelar edição</button>
+            </form>
+        </div>
+        <table>
+            <thead><tr><th>Patrimônio</th><th>Tipo</th><th>Modelo</th><th>Setor</th><th>Garantia</th><th>Detalhes</th><th></th></tr></thead>
+            <tbody id="tabela-equipamentos"></tbody>
+        </table>
+    </section>
+
+    <section id="pecas" class="secao">
+        <h2>Peças de reposição</h2>
+        <form id="form-peca" class="cartao linha">
+            <label>Código <input name="codigo" required></label>
+            <label>Nome <input name="nome" required></label>
+            <label>Preço unitário <input name="precoUnitario" type="number" step="0.01" min="0.01" required></label>
+            <label>Estoque inicial <input name="quantidadeEstoque" type="number" min="0" value="0" required></label>
+            <button type="submit">Cadastrar</button>
+            <button type="button" class="secundario cancelar-edicao" hidden>Cancelar edição</button>
+        </form>
+        <table>
+            <thead><tr><th>Código</th><th>Nome</th><th>Preço</th><th>Estoque</th><th>Movimentar</th><th></th></tr></thead>
+            <tbody id="tabela-pecas"></tbody>
+        </table>
+    </section>
+
+    <section id="meus-dados" class="secao">
+        <h2>Meus dados</h2>
+        <form id="form-meus-dados" class="cartao">
+            <label>Matrícula <input name="matricula" disabled></label>
+            <label>Nome <input name="nome" required></label>
+            <label>Nova senha <input name="senha" type="password" minlength="6" placeholder="Em branco mantém a atual"></label>
+            <label>Setor <input name="setor" required></label>
+            <label>Ramal <input name="ramal"></label>
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
