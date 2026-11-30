@@ -93,7 +93,9 @@ trabalho-u3-lp2/
 │       ├── exception/            exceções personalizadas, tratador global e formato de erro
 │       └── config/               CORS, Swagger e técnico inicial
 ├── frontend/                     interface web (index.html, style.css, app.js)
-└── Sistema de Chamados de TI.svg diagrama de classes UML
+├── Sistema de Chamados de TI 01.jpeg  diagrama de classes UML (parte 1)
+├── Sistema de Chamados de TI 02.jpeg  diagrama de classes UML (parte 2)
+└── Sistema de Chamados de TI 03.jpeg  diagrama de classes UML (parte 3)
 ```
 
 **Decisão de arquitetura:**
@@ -105,7 +107,13 @@ trabalho-u3-lp2/
 
 ## Diagrama de classes (UML)
 
-O diagrama com todas as classes, relações e multiplicidades está em [`Sistema de Chamados de TI.svg`](Sistema%20de%20Chamados%20de%20TI.svg).
+O diagrama atualizado, dividido em três imagens, mostra as classes, relações e multiplicidades:
+
+![Diagrama de classes UML - parte 1](Sistema%20de%20Chamados%20de%20TI%2001.jpeg)
+
+![Diagrama de classes UML - parte 2](Sistema%20de%20Chamados%20de%20TI%2002.jpeg)
+
+![Diagrama de classes UML - parte 3](Sistema%20de%20Chamados%20de%20TI%2003.jpeg)
 
 Onde cada método do diagrama está implementado:
 
