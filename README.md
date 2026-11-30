@@ -9,6 +9,8 @@
 | GUSTAVO HENRIQUE DE SOUSA SOBRAL | 20250037249 |
 | JOSE VINICIUS DE LIMA | 20250067720 |
 
+**Repositório:** https://github.com/gustavossobral/trabalho-lp2
+
 ---
 
 ## Como rodar
